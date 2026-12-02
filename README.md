@@ -4,7 +4,7 @@
 
 Snap2Recipe turns a photo of a dish into a full recipe. Upload a picture and the app recognizes the dish, predicts its ingredients and writes the cooking instructions. You can remove or add ingredients before generating the recipe. The app also shows where the model looked in the photo and the closest real recipe from the dataset.
 
-This is our capstone project for the Deep Learning course (20261).
+This is our capstone project for the Deep Learning course.
 
 ## How it works
 
