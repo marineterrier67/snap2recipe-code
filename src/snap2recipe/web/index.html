@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Snap2Recipe</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="https://cdn.jsdelivr.net/npm/onnxruntime-web@1.22.0/dist/ort.min.js"></script>
+</head>
+<body>
+  <header>
+    <h1>Snap2Recipe</h1>
+    <p>Take or upload a photo of a dish. Check the ingredients (remove wrong ones, add missing ones), then generate the recipe.
+      Everything runs in your browser: the photo is never uploaded.</p>
+    <p id="status" class="status">Loading…</p>
+  </header>
+
+  <main>
+    <section class="card" id="photo-card">
+      <h2>1. Photo</h2>
+      <label class="drop" id="drop">
+        <input type="file" id="file" accept="image/*">
+        <span id="drop-text">Click or drop a photo here</span>
+        <img id="preview" alt="">
+      </label>
+    </section>
+
+    <section class="card" id="analysis-card" hidden>
+      <h2>2. Dish and ingredients</h2>
+      <div id="dishes"></div>
+      <p id="protein"></p>
+      <div id="chips" class="chips"></div>
+      <form id="add-form" class="add">
+        <input id="add-input" list="vocab" placeholder="Add an ingredient (e.g. garlic, 2 chicken breasts)" autocomplete="off">
+        <datalist id="vocab"></datalist>
+        <button type="submit">Add</button>
+      </form>
+      <label class="check"><input type="checkbox" id="creative"> More creative recipe (sampling instead of the most likely words)</label>
+      <button id="generate" class="primary">Generate the recipe</button>
+    </section>
+
+    <section class="card" id="recipe-card" hidden>
+      <h2>3. Generated recipe</h2>
+      <div class="recipe-row">
+        <ol id="steps"></ol>
+        <figure>
+          <canvas id="attention" width="224" height="224"></canvas>
+          <figcaption>Where the model looked while writing (attention)</figcaption>
+        </figure>
+      </div>
+      <p id="ignored" class="muted"></p>
+    </section>
+
+    <section class="card" id="real-card" hidden>
+      <h2>Closest real recipe from the dataset</h2>
+      <div id="real"></div>
+    </section>
+  </main>
+
+  <footer>DL course 20261 capstone · CNN (Food-101) · multi-label ingredients + word2vec · Transformer recipe decoder · Inverse Cooking (Salvador et al., 2019)</footer>
+  <script src="app.js"></script>
+</body>
+</html>
