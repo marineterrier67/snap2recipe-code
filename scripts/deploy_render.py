@@ -12,10 +12,10 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "src"))
 
 PACKAGE_FILES = ["__init__.py", "demo.py", "onnx_predictors.py", "retrieval.py", "custom_dishes.py",
-                 "data/__init__.py", "data/text.py", "data/ingredient_names.py", "data/vietnamese.py",
+                 "online_recipes.py", "cloud_sync.py", "data/__init__.py", "data/text.py", "data/ingredient_names.py", "data/vietnamese.py",
                  "data/vietnamese_recipes.json"]
 SITE_FILES = ["meta.json", "recipes_index.json.gz", "models"]
-REQUIREMENTS = "gradio==6.32.0\nonnxruntime==1.32.0\nnumpy\npillow\n"
+REQUIREMENTS = "gradio==6.32.0\nonnxruntime==1.32.0\nhuggingface_hub\nnumpy\npillow\n"
 
 APP = '''"""Snap2Recipe Gradio demo on ONNX models."""
 import sys
@@ -113,6 +113,12 @@ def main():
     p.add_argument("--token", default=None, help="Hugging Face token with write access (or HF_TOKEN)")
     args = p.parse_args()
 
+    if args.upload and args.repo_id:  # keep the dishes and recipes added in the online app
+        from snap2recipe.cloud_sync import pull
+        try:
+            pull(args.repo_id, args.custom_dishes, args.token)
+        except Exception as err:
+            print(f"no saved dishes yet: {err}")
     if not (Path(args.site) / "meta.json").exists():
         from snap2recipe.web_export import export_web
         export_web(args.classifier, args.ingredients, args.recipe, args.site, custom_dir=args.custom_dishes)
@@ -121,6 +127,7 @@ def main():
     if args.upload:
         if not args.repo_id:
             p.error("--upload needs --repo-id <user>/<name>")
+        (Path(args.out) / "hf_repo.txt").write_text(args.repo_id)
         print("uploaded:", upload(args.out, args.repo_id, args.token))
         dockerfile = RENDER_DOCKERFILE.format(repo_id=args.repo_id)
         Path("Dockerfile.render").write_text(dockerfile)

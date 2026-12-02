@@ -20,6 +20,8 @@ The system has three deep learning stages that share the same image encoder.
 2. **Ingredient prediction:** a multi-label model built on the same CNN predicts the ingredients and the main protein (chicken, beef, pork, fish...). Ingredient embeddings learned with word2vec help the model share information between ingredients that often appear together.
 3. **Recipe generation:** the photo is split into 7x7 image regions. The decoder reads these regions and the ingredient list and writes the instructions word by word. We compare an LSTM, an LSTM with attention and a Transformer. The Transformer is used in the app.
 
+When our database has no recipe for the predicted dish, the app looks for one online (**Allrecipes**, then **TheMealDB**) and saves it in the Hugging Face repo of the app, so the recipe database grows each time the app is used and nothing is lost when the server restarts. If the model is not sure, or if the user thinks the dish name is wrong, they can type the right name and the app finds its recipe.
+
 Users can also add their own dishes in the **Add a dish** tab (a name, a few photos and a recipe). The new dish is recognized right away, without retraining.
 
 ## Results (dish recognition)
